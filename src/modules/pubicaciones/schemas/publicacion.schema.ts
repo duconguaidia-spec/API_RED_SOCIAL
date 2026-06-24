@@ -4,7 +4,7 @@ import { Document, Types } from 'mongoose';
 export type PublicacionDocument = Publicacion & Document;
 
 /**
- * Colleccion de usuarios 
+ * Colleccion de publicaciones
  */
 @Schema({
     timestamps: true,

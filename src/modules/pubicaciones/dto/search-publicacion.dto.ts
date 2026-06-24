@@ -1,6 +1,6 @@
 import { IsOptional } from 'class-validator';
 
-export class SearchUserDto {
+export class SearchPublicacionDto {
     @IsOptional()
     contenido?: string;
 
