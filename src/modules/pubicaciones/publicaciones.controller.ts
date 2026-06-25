@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Param, Put, Delete, Get, Query, Search } from "@nestjs/common";
+import { Body, Controller, Post, Param, Put, Delete, Get, Query, Search, Patch } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { PublicacionesService } from "./publicaciones.service";
 import { CreatePublicacionDto } from "./dto/create-publicacion.dto";
@@ -30,6 +30,14 @@ export class PublicacionesController{
         return this.service.findAll(search);
     }
 
+    /**
+     * Consultar roles inactivos
+     */
+    @Get('inactivos')    
+    findInactive() {
+        return this.service.findInactive();
+    }
+
     @Get(':id')
     findOne(
         @Param('id')
@@ -47,6 +55,32 @@ export class PublicacionesController{
         dto: UpdatePublicacionDto,
     ) {
         return this.service.update(id, dto);
+    }
+
+    /**
+     * Actualizacion Parcial
+     */
+    @Patch(':id')
+    partialUpdate(
+        @Param('id')
+        id: string,
+        @Body()
+        dto: UpdatePublicacionDto,
+    ) {
+        return this.service.partialUpdate(
+            id, dto
+        );
+    }
+    
+    /**
+     * Restaurar rol eliminado
+     */
+    @Patch(':id/restaurar')
+    restore(
+        @Param('id')
+        id: string,
+    ) {
+        return this.service.restore(id);
     }
 
     @Delete(':id')

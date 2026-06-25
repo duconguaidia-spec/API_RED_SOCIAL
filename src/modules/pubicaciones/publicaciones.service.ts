@@ -55,6 +55,14 @@ export class PublicacionesService {
     }
 
     /**
+     * Consulta roles eliminados logicamente
+     */
+    async findInactive() {
+        const roles = await this.publicacionModel.find({ activo: false });
+        return ResponseHelper.succes(roles);
+    }
+
+    /**
      * Consulta por id de usuario
      */
 
@@ -66,6 +74,21 @@ export class PublicacionesService {
         }
 
         return ResponseHelper.succes(publicacion)
+    }
+
+    /**
+     * Actualizar parcial
+     */
+    async partialUpdate(id: string, dto: UpdatePublicacionDto) {
+        const role = await this.publicacionModel.findById(id);
+
+        if (!role) {
+            throw new NotFoundException('publicacion no encontrada');
+        }
+
+        const updatedRole = await this.publicacionModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
+
+        return ResponseHelper.succes(updatedRole);
     }
 
     /**
@@ -99,5 +122,19 @@ export class PublicacionesService {
         const deletedpublicacion = await this.publicacionModel.findByIdAndUpdate(id,{activo:false},{new:true});
 
         return ResponseHelper.succes(deletedpublicacion);
+    }
+
+    /**
+     * Restaurar rol eliminado
+     */
+    async restore(id: string) {
+        const role = await this.publicacionModel.findById(id);
+
+        if (!role){
+            throw new NotFoundException('publicacion no encontrada');
+        }
+
+        const restoredRole = await this.publicacionModel.findByIdAndUpdate(id, { activo: true }, { new: true });
+        return ResponseHelper.succes(restoredRole);
     }
 }
