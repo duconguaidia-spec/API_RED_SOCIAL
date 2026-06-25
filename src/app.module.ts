@@ -5,6 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { RolesModule } from './modules/roles/roles.module';
 import { UsuariosModule } from './modules/usuarios/usuarios.module';
+import { PublicacionModule } from './modules/pubicaciones/publicaciones.module';
 
 
 
@@ -15,6 +16,7 @@ import { UsuariosModule } from './modules/usuarios/usuarios.module';
     }),
     RolesModule,
     UsuariosModule,
+    PublicacionModule,
     MongooseModule.forRoot(process.env.MONGO_URL as string),
   ],
   controllers: [AppController],

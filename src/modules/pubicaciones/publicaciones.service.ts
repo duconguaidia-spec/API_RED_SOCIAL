@@ -59,7 +59,7 @@ export class PublicacionesService {
      */
 
     async findOne(id:string){
-        const publicacion = await this.publicacionModel.findById(id).populate('rol_id');
+        const publicacion = await this.publicacionModel.findById(id).populate('usuario_id');
 
         if(!publicacion){
             throw new NotFoundException('Publicacion no encontrada')

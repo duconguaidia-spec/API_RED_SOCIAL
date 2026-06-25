@@ -7,7 +7,11 @@ export type PublicacionDocument = Publicacion & Document;
  * Colleccion de publicaciones
  */
 @Schema({
-    timestamps: true,
+    timestamps: {
+        createdAt: 'fecha_creacion',   
+        updatedAt: 'fecha_modificacion',
+    },
+    collection: 'publicaciones',
 })
 
 export class Publicacion {
@@ -21,7 +25,7 @@ export class Publicacion {
         type: Types.ObjectId,
         ref: 'User',
     })
-    users_id!: Types.ObjectId;
+    usuario_id!: Types.ObjectId;
 
     @Prop({
         default: true,
