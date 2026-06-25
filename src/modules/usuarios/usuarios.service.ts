@@ -114,4 +114,40 @@ export class UsuariosService {
         return ResponseHelper.succes(deletedUser);
     }
 
+    /**
+     * Consulta roles eliminados logicamente
+     */
+    async findInactive() {
+        const user = await this.userModel.find({ activo: false });
+        return ResponseHelper.succes(user);
+    }
+
+    /**
+     * Actualizacion parcial
+     */
+    async partialUpdate(id: string, dto: UpdateUserDto) {
+        const user = await this.userModel.findById(id);
+
+        if (!user) {
+            throw new NotFoundException('usuario no encontrado');
+        }
+
+        const updateduser = await this.userModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
+
+        return ResponseHelper.succes(updateduser);
+    }
+    
+    /**
+     * Restaurar usuario eliminado
+     */
+    async restore(id: string) {
+        const user = await this.userModel.findById(id);
+
+        if (!user){
+            throw new NotFoundException('usuario no encontrado');
+        }
+
+        const restoredUser = await this.userModel.findByIdAndUpdate(id, { activo: true }, { new: true });
+        return ResponseHelper.succes(restoredUser);
+    }
 }

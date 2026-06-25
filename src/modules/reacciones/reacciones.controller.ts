@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Param, Put, Delete, Get, Query } from "@nestjs/common";
+import { Body, Controller, Post, Param, Put, Patch, Delete, Get, Query } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { ReaccionesService } from "./reacciones.service";
 import { CreateReaccionDto } from "./dto/create-reaccion.dto";
@@ -28,6 +28,11 @@ export class ReaccionesController {
         return this.service.findAll(search);
     }
 
+    @Get('inactivos')            // ← debe ir ANTES de :id
+    findInactive() {
+        return this.service.findInactive();
+    }
+
     @Get(':id')
     findOne(
         @Param('id')
@@ -45,6 +50,25 @@ export class ReaccionesController {
         dto: UpdateReaccionDto,
     ) {
         return this.service.update(id, dto);
+    }
+
+    @Patch(':id')              
+    partialUpdate(
+        @Param('id')
+        id: string,
+
+        @Body()
+        dto: UpdateReaccionDto,
+    ) {
+        return this.service.partialUpdate(id, dto);
+    }
+
+    @Patch(':id/restaurar')     
+    restore(
+        @Param('id')
+        id: string,
+    ) {
+        return this.service.restore(id);
     }
 
     @Delete(':id')

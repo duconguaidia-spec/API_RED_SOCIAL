@@ -58,5 +58,37 @@ export class UsuariosController{
         return this.service.remove(id);
     }
 
-   
+    /**
+     * Consultar usuarios inactivos
+     */
+    @Get('inactivos')    
+    findInactive() {
+        return this.service.findInactive();
+    }
+
+    /**
+     * Actualizacion Parcial
+     */
+    @Patch(':id')
+    partialUpdate(
+        @Param('id')
+        id: string,
+        @Body()
+        dto: UpdateUserDto,
+    ) {
+        return this.service.partialUpdate(
+            id, dto
+        );
+    }
+
+    /**
+     * Restaurar usuario eliminado
+     */
+    @Patch(':id/restaurar')
+    restore(
+        @Param('id')
+        id: string,
+    ) {
+        return this.service.restore(id);
+    }
 }

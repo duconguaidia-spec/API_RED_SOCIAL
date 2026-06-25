@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Param, Put, Delete, Get, Query } from "@nestjs/common";
+import { Body, Controller, Post, Param, Put, Patch, Delete, Get, Query } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { SeguidoresService } from "./seguidores.service";
 import { CreateSeguidorDto } from "./dto/create-seguidor.dto";
@@ -28,6 +28,11 @@ export class SeguidoresController {
         return this.service.findAll(search);
     }
 
+    @Get('inactivos')
+    findInactive() {
+        return this.service.findInactive();
+    }
+
     @Get(':id')
     findOne(
         @Param('id')
@@ -45,6 +50,25 @@ export class SeguidoresController {
         dto: UpdateSeguidorDto,
     ) {
         return this.service.update(id, dto);
+    }
+
+    @Patch(':id')
+    partialUpdate(
+        @Param('id')
+        id: string,
+
+        @Body()
+        dto: UpdateSeguidorDto,
+    ) {
+        return this.service.partialUpdate(id, dto);
+    }
+
+    @Patch(':id/restaurar')
+    restore(
+        @Param('id')
+        id: string,
+    ) {
+        return this.service.restore(id);
     }
 
     @Delete(':id')

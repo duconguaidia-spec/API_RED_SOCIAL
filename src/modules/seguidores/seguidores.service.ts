@@ -100,4 +100,49 @@ export class SeguidoresService {
 
         return ResponseHelper.succes(deletedSeguidor);
     }
+
+    /**
+     * Consulta eliminados logicamente
+     */
+    async findInactive() {
+        const seguidores = await this.seguidorModel
+            .find({ activo: false })
+            .populate('seguidor_id')
+            .populate('seguido_id');
+        return ResponseHelper.succes(seguidores);
+    }
+
+    /**
+     * Actualizacion parcial
+     */
+    async partialUpdate(id: string, dto: UpdateSeguidorDto) {
+        const seguidor = await this.seguidorModel.findById(id);
+
+        if (!seguidor) {
+            throw new NotFoundException('Seguidor no encontrado');
+        }
+
+        const updatedSeguidor = await this.seguidorModel.findByIdAndUpdate(
+            id, { $set: dto }, { new: true }
+        );
+
+        return ResponseHelper.succes(updatedSeguidor);
+    }
+
+    /**
+     * Restaurar eliminado
+     */
+    async restore(id: string) {
+        const seguidor = await this.seguidorModel.findById(id);
+
+        if (!seguidor) {
+            throw new NotFoundException('Seguidor no encontrado');
+        }
+
+        const restoredSeguidor = await this.seguidorModel.findByIdAndUpdate(
+            id, { activo: true }, { new: true }
+        );
+
+        return ResponseHelper.succes(restoredSeguidor);
+    }
 }
