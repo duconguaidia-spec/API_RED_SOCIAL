@@ -8,6 +8,7 @@ import { UsuariosModule } from './modules/usuarios/usuarios.module';
 import { PublicacionModule } from './modules/pubicaciones/publicaciones.module';
 import { ComentariosModule } from './modules/comentarios/comentarios.module';
 import { ReaccionesModule } from './modules/reacciones/reacciones.module';
+import { SeguidoresModule } from './modules/seguidores/seguidores.module';
 
 
 
@@ -21,6 +22,7 @@ import { ReaccionesModule } from './modules/reacciones/reacciones.module';
     PublicacionModule,
     ComentariosModule,
     ReaccionesModule,
+    SeguidoresModule,
     MongooseModule.forRoot(process.env.MONGO_URL as string),
   ],
   controllers: [AppController],

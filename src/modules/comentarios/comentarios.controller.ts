@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Param, Put, Delete, Get, Query } from "@nestjs/common";
+import { Body, Controller, Post, Param, Put, Delete, Get, Query, Patch } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { ComentariosService } from "./comentarios.service";
 import { CreateComentarioDto } from "./dto/create-comentario.dto";
@@ -53,5 +53,39 @@ export class ComentariosController {
         id: string,
     ) {
         return this.service.remove(id);
+    }
+    
+    /**
+     * Consultar inactivos
+     */
+    @Get('inactivos')    
+    findInactive() {
+        return this.service.findInactive();
+    }
+
+    /**
+     * Actualizacion Parcial
+     */
+    @Patch(':id')
+    partialUpdate(
+        @Param('id')
+        id: string,
+        @Body()
+        dto: UpdateComentarioDto,
+    ) {
+        return this.service.partialUpdate(
+            id, dto
+        );
+    }
+
+    /**
+     * Restaurar eliminado
+     */
+    @Patch(':id/restaurar')
+    restore(
+        @Param('id')
+        id: string,
+    ) {
+        return this.service.restore(id);
     }
 }

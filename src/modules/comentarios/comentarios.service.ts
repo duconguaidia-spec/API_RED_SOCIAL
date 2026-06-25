@@ -109,4 +109,42 @@ export class ComentariosService {
 
         return ResponseHelper.succes(deletedComentario);
     }
+
+
+    /**
+     * Consulta eliminados logicamente
+     */
+    async findInactive() {
+        const comentario = await this.comentarioModel.find({ activo: false });
+        return ResponseHelper.succes(comentario);
+    }
+
+    /**
+     * Actualizacion parcial
+     */
+    async partialUpdate(id: string, dto: UpdateComentarioDto) {
+        const comentario = await this.comentarioModel.findById(id);
+
+        if (!comentario) {
+            throw new NotFoundException('comentario no encontrado');
+        }
+
+        const updatedcomentario = await this.comentarioModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
+
+        return ResponseHelper.succes(updatedcomentario);
+    }
+    
+    /**
+     * Restaurar eliminado
+     */
+    async restore(id: string) {
+        const comentario = await this.comentarioModel.findById(id);
+
+        if (!comentario){
+            throw new NotFoundException('comentario no encontrado');
+        }
+
+        const restoredcomentario = await this.comentarioModel.findByIdAndUpdate(id, { activo: true }, { new: true });
+        return ResponseHelper.succes(restoredcomentario);
+    }
 }

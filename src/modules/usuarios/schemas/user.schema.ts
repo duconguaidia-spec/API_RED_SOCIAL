@@ -40,4 +40,4 @@ export class User {
     activo!: boolean;
 }
 
-export const UserSchema = SchemaFactory.createForClass(User);
+export const UserSchema = SchemaFactory.createForClass(User); 

@@ -58,8 +58,8 @@ export class PublicacionesService {
      * Consulta roles eliminados logicamente
      */
     async findInactive() {
-        const roles = await this.publicacionModel.find({ activo: false });
-        return ResponseHelper.succes(roles);
+        const publicacion = await this.publicacionModel.find({ activo: false });
+        return ResponseHelper.succes(publicacion);
     }
 
     /**
@@ -77,18 +77,18 @@ export class PublicacionesService {
     }
 
     /**
-     * Actualizar parcial
+     * Actualizacion parcial
      */
     async partialUpdate(id: string, dto: UpdatePublicacionDto) {
-        const role = await this.publicacionModel.findById(id);
+        const publicacion = await this.publicacionModel.findById(id);
 
-        if (!role) {
+        if (!publicacion) {
             throw new NotFoundException('publicacion no encontrada');
         }
 
-        const updatedRole = await this.publicacionModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
+        const updatedPublicacion = await this.publicacionModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
 
-        return ResponseHelper.succes(updatedRole);
+        return ResponseHelper.succes(updatedPublicacion);
     }
 
     /**
@@ -128,13 +128,13 @@ export class PublicacionesService {
      * Restaurar rol eliminado
      */
     async restore(id: string) {
-        const role = await this.publicacionModel.findById(id);
+        const publicacion = await this.publicacionModel.findById(id);
 
-        if (!role){
+        if (!publicacion){
             throw new NotFoundException('publicacion no encontrada');
         }
 
-        const restoredRole = await this.publicacionModel.findByIdAndUpdate(id, { activo: true }, { new: true });
-        return ResponseHelper.succes(restoredRole);
+        const restoredPublicacion = await this.publicacionModel.findByIdAndUpdate(id, { activo: true }, { new: true });
+        return ResponseHelper.succes(restoredPublicacion);
     }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Param, Put, Delete, Get, Query, Search } from "@nestjs/common";
+import { Body, Controller, Post, Param, Put, Delete, Get, Query, Patch } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { UsuariosService } from "./usuarios.service";
 import { CreateUserDto } from "./dto/create-user.dto";
@@ -58,5 +58,5 @@ export class UsuariosController{
         return this.service.remove(id);
     }
 
-
+   
 }

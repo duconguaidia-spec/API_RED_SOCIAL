@@ -104,4 +104,41 @@ export class ReaccionesService {
 
         return ResponseHelper.succes(deletedReaccion);
     }
+
+    /**
+     * Consulta eliminados logicamente
+     */
+    async findInactive() {
+        const reaccion = await this.reaccionModel.find({ activo: false });
+        return ResponseHelper.succes(reaccion);
+    }
+
+    /**
+     * Actualizacion parcial
+     */
+    async partialUpdate(id: string, dto: UpdateReaccionDto) {
+        const reaccion = await this.reaccionModel.findById(id);
+
+        if (!reaccion) {
+            throw new NotFoundException('reaccion no encontrado');
+        }
+
+        const updatedreaccion = await this.reaccionModel.findByIdAndUpdate(id, { $set: dto }, { new: true });
+
+        return ResponseHelper.succes(updatedreaccion);
+    }
+    
+    /**
+     * Restaurar eliminado
+     */
+    async restore(id: string) {
+        const reaccion = await this.reaccionModel.findById(id);
+
+        if (!reaccion){
+            throw new NotFoundException('reaccion no encontrado');
+        }
+
+        const restoredreaccion = await this.reaccionModel.findByIdAndUpdate(id, { activo: true }, { new: true });
+        return ResponseHelper.succes(reaccion);
+    }
 }
