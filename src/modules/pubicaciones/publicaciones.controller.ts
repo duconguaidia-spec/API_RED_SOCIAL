@@ -2,7 +2,6 @@ import { Body, Controller, Post, Param, Put, Delete, Get, Query, Search } from "
 import { ApiTags } from "@nestjs/swagger";
 import { PublicacionesService } from "./publicaciones.service";
 import { CreatePublicacionDto } from "./dto/create-publicacion.dto";
-import { UpdateUserDto } from "../usuarios/dto/update-user.dto";
 import { SearchPublicacionDto } from "./dto/search-publicacion.dto";
 import { UpdatePublicacionDto } from "./dto/update-publicacion.dto";
 
